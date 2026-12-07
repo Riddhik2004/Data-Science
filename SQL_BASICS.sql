@@ -259,8 +259,8 @@ select EmpID, Emp_Name, Emp_Salary, (select avg(Emp_Salary) from employee) as Av
 from Employee
 where Emp_Salary > (select avg(Emp_Salary) from employee); */
 
-#GROUP BY CLAUSE AND ROLL UP
-# NOTE : Group By is always used with aggregate functions to aggregate all rows in all or specific columns
+# GROUP BY CLAUSE AND ROLL UP
+# NOTE : Group By is always used with aggregate functions to aggregate all rows in all or specific columns. Here having is used instead of where
 /* select sum(Order_Amount), Order_Date
 from orders
 group by Order_Date
