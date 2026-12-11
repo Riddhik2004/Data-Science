@@ -136,7 +136,7 @@ values (460, "2026-09-28");
 select * from books;*/
 
 
-#HOW TO ADD FOREIGN KEY
+# HOW TO ADD FOREIGN KEY
 /* create table Sales (
 		Sale_id int primary key auto_increment,
         EmpID int,
@@ -155,6 +155,7 @@ on Sales.EmpID = employee.EmpID;
 select * 
 from Sales right join employee
 on Sales.EmpID = employee.EmpID;
+
 # FULL OUTER JOIN CAN BE IMPLEMENTED BY UNION
 select * 
 from Sales left join employee
@@ -299,7 +300,7 @@ drop procedure Get_Employees; */
 # NOTE : There are two timings for triggers, before and after. BEFORE executes before data is added in the table and AFTER executes after data is inserted in table
 #		 TRIGGERS are used for the three events only: INSERT, UPDATE, DELETE
 # HOW TO CREATE A TRIGGER
-alter table employee
+/* alter table employee
 modify column hourly_pay decimal(5,2);
 create trigger update_hourly_pay
 before update
@@ -308,10 +309,19 @@ for each row
 set new.hourly_pay = new.Emp_Salary/180;
 update employee
 set Emp_Salary = 100000
-where EmpID = 5;
+where EmpID = 5; */
+
 select * from employee;
 
+# TEMPORARY TABLES
+# These are tables that remain only for the time the app is on and gets erased once app closes
+/* create temporary table salary_over_50000
+select * 
+from employee
+where Emp_Salary > 50000;
 
+select *
+from salary_over_50000; */
 
 
 
